@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تسجيل الدخول - الصفي والمروة لقطع غيار السيارات">
+    <title>تسجيل الدخول | الصفي والمروة</title>
+    <!-- Google Fonts - Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-black: #0a0a0a;
+            --secondary-black: #141414;
+            --charcoal: #1c1c1c;
+            --dark-gray: #4a4a4a;
+            --medium-gray: #8c8c8c;
+            --light-gray: #f5f5f5;
+            --border-gray: #e5e5e5;
+            --white: #ffffff;
+            --font-ar: 'Cairo', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-ar);
+            background-color: var(--white);
+            color: var(--primary-black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .login-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-black);
+            margin-bottom: 20px;
+        }
+
+        .login-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .login-subtitle {
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Tab Controls */
+        .tab-controls {
+            display: flex;
+            width: 100%;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-gray);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            font-weight: 700;
+            border-radius: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--dark-gray);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-black);
+            color: var(--white);
+        }
+
+        /* Forms */
+        .login-form {
+            width: 100%;
+            display: none;
+        }
+
+        .login-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border-gray);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background-color: var(--white);
+            color: var(--primary-black);
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-black);
+            box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+            outline: none;
+        }
+
+        .error-msg {
+            color: #ff3b30;
+            font-size: 0.85rem;
+            margin-top: 6px;
+            display: none;
+            font-weight: 600;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-black);
+            color: var(--white);
+            font-weight: 700;
+            border: 2px solid var(--primary-black);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--white);
+            color: var(--primary-black);
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: var(--medium-gray);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <img src="images/logo.jpg" alt="الصفي والمروة" class="login-logo">
+        <h1 class="login-title">الصفي والمروة</h1>
+        <p class="login-subtitle">قطع غيار السيارات الأصلية بأعلى جودة</p>
+
+        <!-- Tab Controls to switch roles -->
+        <div class="tab-controls">
+            <button class="tab-btn active" onclick="switchTab('customer')">دخول زبون</button>
+            <button class="tab-btn" onclick="switchTab('admin')">دخول مسؤول (الأدمن)</button>
+        </div>
+
+        <!-- Customer Form -->
+        <form id="customerForm" class="login-form active" onsubmit="handleCustomerLogin(event)">
+            <div class="form-group">
+                <label for="customerName">الاسم بالكامل *</label>
+                <input type="text" id="customerName" required placeholder="أدخل اسمك الكريم">
+            </div>
+            <div class="form-group">
+                <label for="customerPhone">رقم الهاتف *</label>
+                <input type="tel" id="customerPhone" required placeholder="مثال: 01001234567">
+            </div>
+            <button type="submit" class="btn-submit">دخول للموقع <i class="fa-solid fa-arrow-left"></i></button>
+        </form>
+
+        <!-- Admin Form -->
+        <form id="adminForm" class="login-form" onsubmit="handleAdminLogin(event)">
+            <div class="form-group">
+                <label for="adminUsername">اسم المستخدم</label>
+                <input type="text" id="adminUsername" value="admin" readonly style="background-color: var(--light-gray); color: var(--dark-gray); cursor: not-allowed;">
+            </div>
+            <div class="form-group">
+                <label for="adminPassword">كلمة المرور *</label>
+                <input type="password" id="adminPassword" required placeholder="أدخل كلمة المرور للأدمن">
+                <div class="error-msg" id="adminError">كلمة المرور غير صحيحة!</div>
+            </div>
+            <button type="submit" class="btn-submit">دخول كمسؤول <i class="fa-solid fa-lock-open"></i></button>
+        </form>
+
+        <div class="footer-note">
+            &copy; 2026 محلات الصفي والمروة. جميع الحقوق محفوظة.
+        </div>
+    </div>
+
+    <script>
+        // Switch between tabs
+        function switchTab(role) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const forms = document.querySelectorAll('.login-form');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            forms.forEach(form => form.classList.remove('active'));
+
+            if (role === 'customer') {
+                tabs[0].classList.add('active');
+                document.getElementById('customerForm').classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('adminForm').classList.add('active');
+            }
+        }
+
+        // Handle Customer Login
+        function handleCustomerLogin(event) {
+            event.preventDefault();
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+
+            if(name && phone) {
+                localStorage.setItem('alsafa_user_role', 'customer');
+                localStorage.setItem('alsafa_user_details', JSON.stringify({ name: name, phone: phone }));
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Handle Admin Login
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const password = document.getElementById('adminPassword').value;
+            const errorMsg = document.getElementById('adminError');
+
+            // Admin password required is 123456
+            if (password === '123456') {
+                errorMsg.style.display = 'none';
+                localStorage.setItem('alsafa_user_role', 'admin');
+                localStorage.setItem('alsafa_user_details', JSON.stringify({ name: 'مسؤول النظام' }));
+                window.location.href = 'index.html';
+            } else {
+                errorMsg.style.display = 'block';
+                document.getElementById('adminPassword').value = '';
+            }
+        }
+
+        // Check if already logged in, redirect to index
+        window.onload = function() {
+            if (localStorage.getItem('alsafa_user_role')) {
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

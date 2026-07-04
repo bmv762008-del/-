@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="الصفي والمروة لقطع غيار السيارات - وجهتك الأولى للحصول على أفضل قطع غيار السيارات الأصلية بأعلى جودة وأفضل الأسعار. تصفح منتجاتنا الآن.">
+    <title>الصفي والمروة | قطع غيار السيارات الأصلية</title>
+    <!-- Google Fonts - Cairo & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Real-time Auth Check before loading the body
+        if (!localStorage.getItem('alsafa_user_role')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+        <p>شحن مجاني للطلبات فوق 5000 جنيه مصري | قطع غيار أصلية 100% مع ضمان حقيقي</p>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="mainNavbar">
+        <div class="navbar-container container">
+            <a href="#" class="nav-brand">
+                <img src="images/logo.jpg" alt="شعار الصفي والمروة" class="nav-logo">
+                <span class="brand-text">الصفي والمروة</span>
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link active">الرئيسية</a></li>
+                <li><a href="#products" class="nav-link">المنتجات</a></li>
+                <!-- Only Admin dashboard link, hidden by default -->
+                <li id="adminDashboardLink" style="display: none;"><a href="#adminDashboard" class="nav-link admin-glow">لوحة التحكم</a></li>
+                <li><a href="#about" class="nav-link">عن المحل</a></li>
+                <li><a href="#contact" class="nav-link">اتصل بنا</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <span class="user-greeting" id="userGreeting"></span>
+                
+                <button class="nav-icon-btn" id="searchToggle" aria-label="بحث">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <button class="nav-icon-btn cart-btn-badge" id="cartToggle" aria-label="سلة المشتريات">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="nav-icon-btn logout-btn" id="logoutBtn" title="تسجيل الخروج">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+                <button class="mobile-menu-btn" id="menuToggle" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <button class="close-search" id="closeSearch"><i class="fa-solid fa-xmark"></i></button>
+        <div class="search-container">
+            <h3 class="search-title">ابحث عن قطعة الغيار التي تحتاجها</h3>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="مثال: تيل فرامل، مساعدين، بطارية..." autocomplete="off">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            </div>
+            <div class="search-suggestions">
+                <span>مقترحات البحث:</span>
+                <button class="suggestion-tag">فرامل</button>
+                <button class="suggestion-tag">بطارية</button>
+                <button class="suggestion-tag">زيت محرك</button>
+                <button class="suggestion-tag">بوجيهات</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-container container">
+            <div class="hero-content">
+                <div class="badge">التميز في عالم قطع الغيار</div>
+                <h1 class="hero-title">الجرأة في الأداء، الأمان في الطريق</h1>
+                <p class="hero-subtitle">
+                    في <strong>الصفي والمروة</strong>، نوفر لك قطع غيار السيارات الأصلية المعتمدة التي تضمن لك أطول عمر افتراضي لسيارتك وأعلى مستويات الأمان والراحة أثناء القيادة.
+                </p>
+                <div class="hero-actions">
+                    <a href="#products" class="btn btn-primary">استكشف المنتجات <i class="fa-solid fa-arrow-left"></i></a>
+                    <a href="#about" class="btn btn-secondary">لماذا نحن؟</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">+15</span>
+                        <span class="stat-label">سنة خبرة</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">+10K</span>
+                        <span class="stat-label">عميل سعيد</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">قطع أصلية</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="hero-circle-bg"></div>
+                <img src="images/logo.jpg" alt="قطع غيار سيارات الصفي والمروة" class="hero-img">
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Dashboard Section (Visible ONLY to Admin) -->
+    <section class="admin-dashboard-section" id="adminDashboard" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title-wrapper">
+                    <span class="section-subtitle">لوحة الإدارة والمتابعة</span>
+                    <h2 class="section-title">لوحة تحكم المسؤول (الأدمن)</h2>
+                </div>
+                <div>
+                    <span class="badge" style="background-color: #000; color: #fff; border: 1px solid #333;">وضع الأدمن نشط</span>
+                </div>
+            </div>
+
+            <!-- Admin Tabs Navigation -->
+            <div class="admin-tabs-nav" style="display: flex; gap: 10px; margin-bottom: 24px;">
+                <button class="tab-btn active" id="btnTabOrders" onclick="switchAdminTab('orders')">متابعة الطلبات</button>
+                <button class="tab-btn" id="btnTabProducts" onclick="switchAdminTab('products')">إدارة المنتجات</button>
+            </div>
+
+            <!-- Admin Orders Tab -->
+            <div class="admin-tab-content active" id="adminTabOrdersContent">
+                <div class="admin-panel-card">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-list-check"></i> طلبات المشتريات الواردة</h3>
+                        <button class="btn btn-secondary btn-sm" onclick="clearAllOrders()">مسح كافة الطلبات</button>
+                    </div>
+                    <div class="orders-table-wrapper">
+                        <table class="orders-table" id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>رقم الطلب</th>
+                                    <th>العميل</th>
+                                    <th>المنتجات</th>
+                                    <th>طريقة الاستلام</th>
+                                    <th>الإجمالي</th>
+                                    <th>تاريخ الطلب</th>
+                                    <th>التحكم</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <!-- Loaded dynamically via JS -->
+                            </tbody>
+                        </table>
+                        <div class="empty-orders-view" id="emptyOrdersView">
+                            <i class="fa-regular fa-folder-open" style="font-size: 2.5rem; color: var(--medium-gray); margin-bottom: 12px;"></i>
+                            <p>لا توجد طلبات واردة حالياً</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Products Management Tab -->
+            <div class="admin-tab-content" id="adminTabProductsContent" style="display: none;">
+                <div class="admin-grid">
+                    <!-- Left: Products List -->
+                    <div class="admin-panel-card">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-boxes-stacked"></i> المنتجات الحالية بالكتالوج</h3>
+                        </div>
+                        <div class="orders-table-wrapper">
+                            <table class="orders-table" id="adminProductsTable">
+                                <thead>
+                                    <tr>
+                                        <th>الصورة</th>
+                                        <th>المنتج</th>
+                                        <th>التصنيف</th>
+                                        <th>السعر</th>
+                                        <th>الشارة</th>
+                                        <th>التحكم</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminProductsTableBody">
+                                    <!-- Loaded dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right: Product Add Panel -->
+                    <div class="admin-panel-card">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-plus"></i> إضافة منتج جديد للكتالوج</h3>
+                        </div>
+                        <form id="addProductForm" onsubmit="handleAddNewProduct(event)" class="admin-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="prodTitle">اسم المنتج *</label>
+                                    <input type="text" id="prodTitle" required placeholder="مثال: فلتر هواء كوري">
+                                </div>
+                                <div class="form-group">
+                                    <label for="prodPrice">السعر (ج.م) *</label>
+                                    <input type="number" id="prodPrice" required placeholder="مثال: 350">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="prodCategory">التصنيف *</label>
+                                    <select id="prodCategory" required class="admin-select">
+                                        <option value="brakes">نظام الفرامل</option>
+                                        <option value="batteries">البطاريات والكهرباء</option>
+                                        <option value="fluids">الزيوت والفلاتر</option>
+                                        <option value="engine">أجزاء المحرك</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="prodBadge">شارة المنتج (اختياري)</label>
+                                    <input type="text" id="prodBadge" placeholder="مثال: جديد، الأكثر مبيعاً">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="prodDesc">وصف المنتج *</label>
+                                <textarea id="prodDesc" rows="3" required placeholder="يرجى كتابة وصف موجز ومميزات قطعة الغيار..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-dark btn-block">إضافة للكتالوج الآن <i class="fa-solid fa-circle-check"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section container">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="feature-title">أصلية 100%</h3>
+                <p class="feature-desc">جميع قطع الغيار مستوردة من الشركات المصنعة مباشرة ومعتمدة وموثوقة.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </div>
+                <h3 class="feature-title">سياسة استرجاع مرنة</h3>
+                <p class="feature-desc">إمكانية استرجاع أو استبدال قطع الغيار في حال عدم مطابقتها للمواصفات بسهولة.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrapper">
+                    <i class="fa-solid fa-handshake-angle"></i>
+                </div>
+                <h3 class="feature-title">دعم فني استشاري</h3>
+                <p class="feature-desc">فريق كامل من المهندسين والفنيين لمساعدتك في اختيار القطعة المناسبة لسيارتك.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title-wrapper">
+                    <span class="section-subtitle">كتالوج المنتجات</span>
+                    <h2 class="section-title">أبرز المنتجات المتوفرة لدينا</h2>
+                </div>
+                <p class="section-description">
+                    اخترنا لك بعناية مجموعة من أفضل المنتجات والأكثر طلبًا في الأسواق بأعلى جودة وضمان.
+                </p>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="filter-controls">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="brakes">نظام الفرامل</button>
+                <button class="filter-btn" data-filter="batteries">البطاريات والكهرباء</button>
+                <button class="filter-btn" data-filter="fluids">الزيوت والفلاتر</button>
+                <button class="filter-btn" data-filter="engine">أجزاء المحرك</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Loaded dynamically via JavaScript in app.js -->
+            </div>
+
+            <!-- View More Section -->
+            <div class="view-more-container">
+                <p>هل تبحث عن قطع غيار مخصصة لسيارتك؟ لدينا أكثر من 5,000 قطعة غيار مختلفة في فرعنا.</p>
+                <a href="#contact" class="btn btn-dark">اطلب قطع غيار خاصة الآن <i class="fa-solid fa-comment-dots"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section (Black Background for B&W Contrast) -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text-content">
+                    <span class="about-subtitle">من نحن؟</span>
+                    <h2 class="about-title">شركة الصفي والمروة لقطع غيار السيارات</h2>
+                    <p class="about-p">
+                        منذ تأسيسنا، ونحن نسعى جاهدين لنكون الشريك الأكثر موثوقية لكل صاحب سيارة يبحث عن التميز والأمان. نحن لا نبيع قطع غيار فحسب، بل نقدم حلولاً متكاملة تضمن لسيارتك الأداء الأمثل.
+                    </p>
+                    <p class="about-p">
+                        نتميز بتوفير تشكيلة واسعة من قطع الغيار الأصلية لكافة ماركات السيارات الكورية، اليابانية، والألمانية، مع تقديم الدعم والمشورة الفنية لاختيار القطع الأنسب لسيارتك وبأفضل الأسعار المنافسة.
+                    </p>
+                    
+                    <div class="about-features-list">
+                        <div class="about-feature-item">
+                            <div class="about-icon"><i class="fa-solid fa-check"></i></div>
+                            <div>
+                                <h4>شراكات مع وكلاء معتمدين</h4>
+                                <p>جميع قطع الغيار لدينا تأتي بضمان الوكيل لضمان جودتها القصوى.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature-item">
+                            <div class="about-icon"><i class="fa-solid fa-check"></i></div>
+                            <div>
+                                <h4>تسليم فوري أو توصيل سريع</h4>
+                                <p>نوفر خدمة التوصيل لباب منزلك أو الورشة في أسرع وقت ممكن.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="about-frame">
+                        <img src="images/logo.jpg" alt="محل الصفي والمروة لقطع غيار السيارات" class="about-img">
+                        <div class="about-floating-badge">
+                            <span class="badge-num">100%</span>
+                            <span class="badge-txt">قطع غيار أصلية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-header align-center">
+                <span class="section-subtitle">تواصل معنا</span>
+                <h2 class="section-title">نحن هنا للإجابة على جميع استفساراتك</h2>
+                <p class="section-description max-w-600">
+                    راسلنا أو اتصل بنا مباشرة لمعرفة توافر أي قطعة غيار لسيارتك. فريقنا متواجد لخدمتك طوال اليوم.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Info -->
+                <div class="contact-info-panel">
+                    <h3 class="panel-title">معلومات الاتصال</h3>
+                    <p class="panel-desc">يمكنك زيارتنا في الفرع الرئيسي أو الاتصال بنا عبر الهاتف أو الواتساب.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method-card">
+                            <div class="method-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div class="method-details">
+                                <h4>الفرع الرئيسي والمستودع</h4>
+                                <p>شارع الهنيدي خاتم المرسلين، الجيزة، جمهورية مصر العربية</p>
+                            </div>
+                        </div>
+                        <div class="contact-method-card">
+                            <div class="method-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div class="method-details">
+                                <h4>اتصل بنا مباشرة</h4>
+                                <p dir="ltr">+20 100 123 4567</p>
+                                <p dir="ltr">+20 2 2345 6789</p>
+                            </div>
+                        </div>
+                        <div class="contact-method-card">
+                            <div class="method-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                            <div class="method-details">
+                                <h4>تواصل عبر الواتساب</h4>
+                                <p dir="ltr">+20 111 234 5678</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-panel">
+                    <h3 class="panel-title">أرسل استفسارك للفرع</h3>
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userName">الاسم بالكامل *</label>
+                                <input type="text" id="userName" required placeholder="مثال: محمد أحمد">
+                            </div>
+                            <div class="form-group">
+                                <label for="userPhone">رقم الهاتف *</label>
+                                <input type="tel" id="userPhone" required placeholder="مثال: 01001234567">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="carDetails">موديل السيارة وسنة الصنع *</label>
+                            <input type="text" id="carDetails" required placeholder="مثال: هيونداي إلنترا 2020">
+                        </div>
+                        <div class="form-group">
+                            <label for="pickupBranch">فرع الاستلام المفضل</label>
+                            <input type="text" id="pickupBranch" readonly value="شارع الهنيدي خاتم المرسلين" style="background-color: var(--light-gray); color: var(--dark-gray); cursor: not-allowed; font-weight: 700;">
+                        </div>
+                        <div class="form-group">
+                            <label for="partName">اسم قطعة الغيار المطلوبة أو الاستفسار *</label>
+                            <textarea id="partName" rows="4" required placeholder="يرجى كتابة تفاصيل قطعة الغيار المطلوبة أو رقم الشاسيه إن وجد..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-block btn-dark">أرسل الاستفسار الآن <i class="fa-regular fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Side Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <button class="close-cart" id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-content">
+            <!-- Empty Cart Message -->
+            <div class="empty-cart-view" id="emptyCartView">
+                <i class="fa-solid fa-bag-shopping empty-icon"></i>
+                <p>سلة المشتريات فارغة حالياً</p>
+                <a href="#products" class="btn btn-dark btn-sm close-cart-link">ابدأ التسوق</a>
+            </div>
+            
+            <!-- Cart Items List -->
+            <div class="cart-items-list" id="cartItemsList">
+                <!-- Cart items will be loaded dynamically here -->
+            </div>
+
+            <!-- Shipping / Pickup Selection Option -->
+            <div class="cart-shipping-options" id="cartShippingOptions" style="display: none; margin-top: 24px; border-top: 1px solid var(--border-gray); padding-top: 20px;">
+                <h4 style="margin-bottom: 12px; font-size: 0.95rem;">طريقة استلام الطلب:</h4>
+                <div class="shipping-card-grid">
+                    <label class="shipping-card active">
+                        <input type="radio" name="checkoutPickup" value="branch" checked onchange="toggleShippingUI()">
+                        <div class="shipping-card-content">
+                            <span class="title">استلام من الفرع</span>
+                            <span class="sub">شارع الهنيدي خاتم المرسلين</span>
+                        </div>
+                    </label>
+                    <label class="shipping-card">
+                        <input type="radio" name="checkoutPickup" value="delivery" onchange="toggleShippingUI()">
+                        <div class="shipping-card-content">
+                            <span class="title">توصيل دليفري</span>
+                            <span class="sub">توصيل للمنزل أو الورشة</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-total-row">
+                <span>الإجمالي:</span>
+                <span class="total-price" id="cartTotal">0 ج.م</span>
+            </div>
+            <button class="btn btn-block btn-dark" onclick="checkout()">تأكيد وإرسال الطلب للواتساب <i class="fa-brands fa-whatsapp"></i></button>
+        </div>
+    </div>
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+
+    <!-- Product Details Modal (Quick View) -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeProductModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-content" id="modalContent">
+                <!-- Content will be injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal (For Admin Use ONLY) -->
+    <div class="modal-overlay" id="editProductModal">
+        <div class="modal-container" style="max-width: 600px;">
+            <button class="modal-close" onclick="closeEditProductModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div style="margin-bottom: 24px; border-bottom: 1px solid var(--border-gray); padding-bottom: 12px;">
+                <h2 style="font-size: 1.5rem;"><i class="fa-solid fa-pen-to-square"></i> تعديل بيانات المنتج</h2>
+            </div>
+            <form id="editProductForm" onsubmit="handleSaveEditedProduct(event)" class="admin-form">
+                <input type="hidden" id="editProdId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editProdTitle">اسم المنتج *</label>
+                        <input type="text" id="editProdTitle" required placeholder="مثال: تيل فرامل سيراميك">
+                    </div>
+                    <div class="form-group">
+                        <label for="editProdPrice">السعر (ج.م) *</label>
+                        <input type="number" id="editProdPrice" required placeholder="مثال: 1200">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editProdCategory">التصنيف *</label>
+                        <select id="editProdCategory" required class="admin-select">
+                            <option value="brakes">نظام الفرامل</option>
+                            <option value="batteries">البطاريات والكهرباء</option>
+                            <option value="fluids">الزيوت والفلاتر</option>
+                            <option value="engine">أجزاء المحرك</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProdBadge">الشارة</label>
+                        <input type="text" id="editProdBadge" placeholder="مثال: جديد، الأكثر مبيعاً">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editProdDesc">وصف المنتج *</label>
+                    <textarea id="editProdDesc" rows="3" required placeholder="وصف وتفاصيل المنتج..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-dark btn-block">حفظ وتحديث التعديلات <i class="fa-solid fa-save"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand-col">
+                    <a href="#" class="footer-logo-link">
+                        <img src="images/logo.jpg" alt="شعار الصفي والمروة" class="footer-logo">
+                        <span>الصفي والمروة</span>
+                    </a>
+                    <p class="footer-about-text">
+                        خبرتنا الممتدة في قطاع قطع غيار السيارات جعلتنا الخيار الأول لعملائنا في مصر. نوفر قطع غيار ذات جودة مضمونة لضمان قيادة آمنة.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links-col">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">الصفحة الرئيسية</a></li>
+                        <li><a href="#products">كتالوج المنتجات</a></li>
+                        <li><a href="#about">لماذا نحن؟</a></li>
+                        <li><a href="#contact">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links-col">
+                    <h3>التصنيفات الشائعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#products" class="category-link" data-filter="brakes">تيل وأنظمة الفرامل</a></li>
+                        <li><a href="#products" class="category-link" data-filter="batteries">البطاريات والكهرباء</a></li>
+                        <li><a href="#products" class="category-link" data-filter="fluids">زيوت المحركات والفلاتر</a></li>
+                        <li><a href="#products" class="category-link" data-filter="engine">شمعات إشعال وأجزاء المحرك</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact-col">
+                    <h3>ساعات العمل بالفرع</h3>
+                    <ul class="work-hours-list">
+                        <li><span>السبت - الخميس:</span> <span>9:00 ص - 10:00 م</span></li>
+                        <li><span>الجمعة:</span> <span>3:00 م - 10:00 م</span></li>
+                    </ul>
+                    <div class="footer-contact-info">
+                        <p><i class="fa-solid fa-location-dot"></i> شارع الهنيدي خاتم المرسلين</p>
+                        <p><i class="fa-solid fa-phone"></i> +20 100 123 4567</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 محلات الصفي والمروة لقطع غيار السيارات. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
